@@ -22,7 +22,8 @@ In this study, Zhang et al. investigate the genetic mechanisms that enable **Ent
 | 01/4   | 4 h  | Compulsory GitHub          |
 | 03/4   |    | Project plan                 |
 | 07/4   | 4 h  | Genome assembly (Pacbio)   |
-| 10/4   | 4 h  | Genome assembly            |
+| 10/4   | 4 h  | Genome assembly
+| 10/4   | 4 h  | Assembly evaluation        |
 | 25/4   | 4 h  | Annotation                 |
 | 05/5   | 4 h  | Annotation                 |
 | 09/5   | 4 h  | RNA mapping                |
