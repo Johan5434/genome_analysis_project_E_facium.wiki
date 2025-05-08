@@ -19,11 +19,12 @@
 | **1 maj** <br><br>was not very productive this day |
 | **1 maj** <br><br> |
 | **1 maj** <br><br> |
-| **5 maj** <br><br>Finalized the syntheni comparison script and sent it to batch with 8 cores and using the MUMmer software. However this was uneccesary since it took approximately 11 seconds to complete. |
-| **9 maj** <br><br> |
-| **9 maj** <br><br> |
-| **9 maj** <br><br> |
-| **9 maj** <br><br> |
+| **5 maj** <br><br>Finalized the syntheni comparison script and sent it to batch with 8 cores and using the MUMmer software. However this was uneccesary since it took approximately 11 seconds to complete. MUMmer output showed great similarity between reference genome and my genome |
+| **8 maj** <br><br> |
+
+| **10 maj** <br><br> |
+| **11 maj** <br><br> |
+| **12 maj** <br><br> |
 
 
 
