@@ -29,6 +29,35 @@ This is important, since this shows how many contigs need to be accounted for in
 All in all, the pacbio dataset will be used to further analyse E-Faecium due to the difficulties in using the Illumina dataset. 
 | **12 april** <br><br>
 | **23 april** <br><br>
+Completed genome annotation using Prokka, found several interesting things. 
+The pacbio assembly contains 9 contigs, with roughly the same amount of bps as the authors Zhang et al.. 3118 coding genes were found.  18 rRNA, 70 tRNA and 1 tmRNA were also found. 
+
+I managed to achieve files covering the entire genome and several files were achieved. Also, Genbank annotations were found and by searching for "product" in a GFF3 file, the two vancyomin genes mainly contribution to resistance were identified and located (located contig, id and place in sequential order). 
+
+Contrary to my presumptions, vanA was not the name of the gene cluster to be identified as the culprit of vancyomin resistance, but rather vanB. Also identified two DfrD gene variants which apparently also have something to do with the resistance. 
 | **25 april** <br><br>
 | **26 april** <br><br>
+Started working on syntheni comparison script 
+| **26 april** <br><br>
+
+| **29 april** <br><br>
+Had a brief look at the syntheni comparison script but nothing productive. Found (asked chatgpt and it kindly provided two links from ncbi) a closely related genome to do syntheni comparison with. The command I ran is here: 
+
+wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/174/395/GCF_000174395.2_ASM17439v2/GCF_000174395.2_ASM17439v2_genomic.fna.gz
+wget https://ftp.ncbi.nlm.nih.gov/genomes/all/GCF/000/174/395/GCF_000174395.2_ASM17439v2/GCF_000174395.2_ASM17439v2_genomic.gff.gz
+
+| **26 april** <br><br>
+| **1 maj** <br><br>
+was not very productive this day 
+| **1 maj** <br><br>
+| **1 maj** <br><br>
+| **5 maj** <br><br>
+Finalized the syntheni comparison script and sent it to batch with 8 cores and using the MUMmer software. However this was uneccesary since it took approximately 11 seconds to complete. 
+| **9 maj** <br><br>
+| **9 maj** <br><br>
+| **9 maj** <br><br>
+| **9 maj** <br><br>
+
+
+
 
