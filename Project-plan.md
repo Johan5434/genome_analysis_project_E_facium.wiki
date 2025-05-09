@@ -28,9 +28,9 @@ In this study, Zhang et al. investigate the genetic mechanisms that enable **Ent
 | 05/5   | 4 h  | Annotation                 |
 | 09/5   | 4 h  | RNA mapping                |
 | 28/4   | 4 h  | Comparative genomics       |
-| 02/5   | 4 h  | RNA-trimming               |
+| 02/5   | 4 h  | RNA-trimming (reads quality control, preprocessing, reads quality control)|               
 | 14/5   | 4 h  | Read counting              |
-| 15/5   | 4 h  | Read counting              |
+| 15/5   | 4 h  | Read mapping               |
 | 20/5   | 4 h  | DE analysis                |
 | 23/5   | 4 h  | Wiki                       |
 | 28/5   | 4 h  | Presentation               |
@@ -112,6 +112,7 @@ Handling of metadata was done by converting downloading and converting the origi
 * **Canu** For de novo assembly of genome data from long-read technologies Pacbio. 
 * **Spades** For extra analysis for with Illumina/Nanopore. 
 * **BWA** For RNA mapping and to map the reads to the assembled genome. 
+* **MUMmer** For genome comparison
 * **Quast** For assembly evaluation. 
 * **Prokka**  For rapid and automated genome annotation.
 * **FeatureCounts** To count reads per gene from mapped RNA sequences.
