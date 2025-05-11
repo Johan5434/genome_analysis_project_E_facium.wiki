@@ -21,9 +21,22 @@
 | **1 maj** <br><br> |
 | **5 maj** <br><br>Finalized the syntheni comparison script and sent it to batch with 8 cores and using the MUMmer software. However this was uneccesary since it took approximately 11 seconds to complete. MUMmer output showed great similarity between reference genome and my genome |
 | **8 maj** <br><br> |
+Finalized RNA-trimming script and ran it, producing fastqc results for both before and after trimming with trimmomatic 
 
 | **10 maj** <br><br> |
+Revisited the trimming step from 8 maj, and noticed that something was off with the quality and quantity. 
+
+Firstly, I noticed that the quality did in fact increase after trimming the RNA data. However, half of the files failed to be reported on by fastqc which I thought was weird. 
+
+Therefore, started looking into as why that could be. Noticed after running ls -lh *.fastq.gz > (report_before/after_serum/bh).txt , which produced neat results of the file sizes. Saw that the sizes of the files are reduced by at best 50%, at worst 90% and most of the cases around 80%, which to me suggests why fastqc couldn't report on small and weird files. 
+
+Will therefore start looking in to the parameters of trimmomatic. 
 | **11 maj** <br><br> |
+From the investigation yesterday, found the reason why trimmomatic was weird. Had reseted some parameters. 
+
+Started looking in to side by side comparison between the trimmed sets and the raw data. About half of the reports state no difference. The other half, states a slight difference. In this case, two thirds of this slight difference is in favour of the newly trimmed sets. This is mostly from GC count, per base sequence content and sequence length distribution. The last third, is in favour of the none trimmed sets. 
+
+Overall, the trimming seems to have done no particular big changes but show a slight improvement. 
 | **12 maj** <br><br> |
 
 
