@@ -25,13 +25,13 @@ In this study, Zhang et al. investigate the genetic mechanisms that enable **Ent
 | 10/4   | 4 h  | Genome assembly
 | 10/4   | 4 h  | Assembly evaluation        |
 | 25/4   | 4 h  | Annotation                 |
-| 05/5   | 4 h  | Annotation                 |
-| 09/5   | 4 h  | RNA mapping                |
 | 28/4   | 4 h  | Comparative genomics       |
-| 02/5   | 4 h  | RNA-trimming (reads quality control, preprocessing, reads quality control)|               
+| 05/5   | 4 h  | Annotation                 |
+| 02/5   | 4 h  | RNA-trimming (reads quality control, preprocessing, reads quality control)|  
+| 09/5   | 4 h  | Read mapping               |             
 | 14/5   | 4 h  | Read counting              |
-| 15/5   | 4 h  | Read mapping               |
-| 20/5   | 4 h  | DE analysis                |
+| 15/5   | 4 h  | DE analysis                |
+| 20/5   | 4 h  | Extra                      |
 | 23/5   | 4 h  | Wiki                       |
 | 28/5   | 4 h  | Presentation               |
 | 30/6   | 4 h  | Project presentations      |
