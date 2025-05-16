@@ -118,12 +118,12 @@ The purpose of annotation is to identify genes, functional elements, and other g
 The annotation was performed using **Prokka**, a popular tool for rapid bacterial genome annotation. The following parameters and settings were chosen, which may have influenced the results:  
 
 **Genus and Species:**  
-**`--genus Enterococcus`** and **`--species faecium`** were specified to guide Prokka in choosing the most relevant databases for gene prediction. This can improve the specificity of functional annotations, but may introduce bias if the assembly contains sequences from contaminants.  
+**--genus Enterococcus** and **--species faecium** were specified to guide Prokka in choosing the most relevant databases for gene prediction. This can improve the specificity of functional annotations, but may introduce bias if the assembly contains sequences from contaminants.  
 
 **Kingdom:**  
-The **`--kingdom Bacteria`** flag was used to restrict the search space to known bacterial genes, reducing false positive hits from other domains.  
+The **--kingdom Bacteria** flag was used to restrict the search space to known bacterial genes, reducing false positive hits from other domains.  
 
 **Use Genus-Specific Models:**  
-The **`--usegenus`** flag enables the use of genus-specific HMM models for more accurate gene calling. This can improve the sensitivity for known Enterococcus genes but may miss novel or divergent genes.  
+The **--usegenus** flag enables the use of genus-specific HMM models for more accurate gene calling. This can improve the sensitivity for known Enterococcus genes but may miss novel or divergent genes.  
 
 
