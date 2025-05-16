@@ -172,3 +172,13 @@ The RNA data from both BH and Serum was available in 3 different test series eac
 
 
 These settings have both advantages and disadvantages. The sliding window approach and base trimming ensure that low-quality tails are removed without discarding entire reads which hopefully improved the overall read quality. Adapter clipping further reduces downstream mapping errors and contamination. However, the **MINLEN:50** cutoff may remove some biologically relevant short transcripts, potentially impacting downstream RNA-seq analysis. The **LEADING:3** and **TRAILING:3** settings are also quite permissive and might not fully remove low-quality bases if the quality is highly variable.
+
+## Results 
+After using **trimmomatic**, **FastQC** was once again used to produce a report of the quality. No significant changes were reported in the quality scores, and equally many reports from the untrimmed data to the trimmed data showed slight improvements. However, when examining the file sizes after trimming, it was clear that most of the trimmed data only contained 50-85% of the original data. 
+
+## Conclusion
+Since no apparent advantages were gained after trimming the RNA-data, the untrimmed was kept for further downstream analysis. This decision was also influenced by the diminished file sizes of the trimmed sets which raised concerns that important information may have been lost in the trimming step.
+
+# 07 RNA-mapping 
+
+## Purpose 
