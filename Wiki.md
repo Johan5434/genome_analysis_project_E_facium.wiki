@@ -71,7 +71,59 @@ The specific parameters and settings were:
 ## Results 
 In this section, the results from both assemblies are presented. 
 
-### Pacbio assembly 
+### PacBio assembly 
+The genome assembly for the PacBio data was successful. Several index files were produced but most importantly the entire assembled genome. Also, the trimmed reads and corrected files were also produced which provides another area for further analysis. 
 
 ### Illumina and Nanopore hybrid assembly 
+The main result was the contigs.fasta file and also the scaffolds.fasta. The scaffolds.fasta files contain larger unbound sequences connected by gaps where the sequence is uncertain or missing. 
+
+## Conclusion
+Both assemblies were successful and the next step, namely 03 assembly evaluation is prepared for. 
+
+# 03 Assembly evaluation 
+
+## Purpose 
+The purpose of assembly evaluation is to assess the quality, completeness, and accuracy of the assembled genome. This step checks for contiguity, correctness, and contamination, ensuring that the assembly accurately represents the original genome before further analysis. 
+
+## method 
+
+The assembly evaluation step was performed for both the assembled genomes. The software used was QUAST. 
+
+### PacBio assembly evaluation 
+Standard settings for parameters were used i.e. left at default. The command that ran the script was: python "$quastpath" "$target" -o "$output_directory"
+
+### Illumina and Nanopore hybrid assembly evaluation 
+The same command was run for this assembly, with the only difference being a reference to the Nanopore data. 
+
+## Results
+Reports from both evaluations were produced and analysed in order to determine which assembly to proceed forward with. 
+
+### PacBio assembly report 
+9 contigs were reported to have been assembled, as well as a GC-content of around 39%. The entire size of the reported genome was closely similar to the study performed by Zhang et al., and likewise the largest contig was of similar size. This largest contig is most likely the entire bacterial chromosome, which is a good result. The N50, N90, L50 and L90 scores were noted. 
+
+### Illumina and Nanopore assembly report 
+In total, 90 contigs were reported, suggesting a highly fragmented assembly. GC-score was reportedly 37 % and the largest contig did not match the largest contig (likely the chromosome) in the article by Zhang et al. As with the previous assembly, the different statistical scores were also noted. 
+
+## Conclusion and discussion
+The Pacbio assembly was chosen to be the assembly to continue with due to multiple reasons. Firstly, it had a GC-score nearer the ideal score (between 40-55%). Secondly, it had 9 contigs, whereas the hybrid assembly had 90 contigs. Handling 90 contigs will likely be problematic in further downstream analysis as the reads might have gaps or be collapsed, meaning that there is a loss of information. Thirdly, the hybrid assembly's largest contig was not even half the size of the largest contig found in the article and in the PacBio assembly. This might also cause further issues as the boundary between plasmids and the chromosome might be harder to detect. Lastly, on all statistical scores, the PacBio assembly performed better. 
+
+For all of the above mentioned reasons, the PacBio assembly was determined to be the genome to proceed forward with. 
+
+# 04 Structural annotation 
+
+## Purpose 
+The purpose of annotation is to identify genes, functional elements, and other genomic features in the assembled genome. 
+
+## Method 
+The annotation was performed using **Prokka**, a popular tool for rapid bacterial genome annotation. The following parameters and settings were chosen, which may have influenced the results:  
+
+**Genus and Species:**  
+**`--genus Enterococcus`** and **`--species faecium`** were specified to guide Prokka in choosing the most relevant databases for gene prediction. This can improve the specificity of functional annotations, but may introduce bias if the assembly contains sequences from contaminants.  
+
+**Kingdom:**  
+The **`--kingdom Bacteria`** flag was used to restrict the search space to known bacterial genes, reducing false positive hits from other domains.  
+
+**Use Genus-Specific Models:**  
+The **`--usegenus`** flag enables the use of genus-specific HMM models for more accurate gene calling. This can improve the sensitivity for known Enterococcus genes but may miss novel or divergent genes.  
+
 
