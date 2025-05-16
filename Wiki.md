@@ -182,3 +182,31 @@ Since no apparent advantages were gained after trimming the RNA-data, the untrim
 # 07 RNA-mapping 
 
 ## Purpose 
+The purpose of RNA mapping is to align RNA-seq reads to a reference genome which allow for quantification of gene expression and differential expression analysis. 
+
+## Method  
+The RNA mapping was performed using **BWA** and **Samtools**. The purpose of this step was to align the RNA-seq reads from each sample to the **Enterococcus faecium** reference genome and generate sorted and indexed BAM files for downstream analysis. Several specific settings and parameters were chosen for this run:  
+
+**Reference Genome:** The reference used for alignment was **e_faecium.contigs.fasta**, which was generated from the PacBio assembly. This ensures that the reads are mapped to the correct genomic context.  
+
+**Paired-End Mapping:** The **`bwa mem`** algorithm was used with the **`-t 4`** flag, specifying 4 threads per alignment, which helps speed up the process. The algorithm is optimized for long reads and paired-end data, making it suitable for the trimmed Illumina RNA-seq reads.  
+
+**File Management:**  
+- SAM files were converted to BAM format with **`samtools view -Sb`** for more efficient storage and faster processing.  
+- Temporary SAM and unsorted BAM files were deleted to reduce storage space.  
+- The BAM files were then sorted with **`samtools sort`**, which arranges the alignments by genomic coordinate, making downstream analyses like variant calling faster and more memory-efficient.  
+
+**Indexing:** The final sorted BAM files were indexed with **`samtools index`**, allowing for rapid random access during downstream analyses.  
+
+**Sample Organization:** Separate output directories were created for **Serum** and **BH** samples, keeping the data organized and making it easier to compare different experimental conditions later.  
+
+**Sample Batching:** A loop structure was used to process each sample separately, reducing redundancy in the script and making it easier to expand to additional samples if needed.  
+
+**Filename Parsing:** The **`basename`** command with **`cut -d_ -f3`** was used to extract the sample names from the raw FASTQ filenames, ensuring that the output files have consistent and informative names.  
+
+---
+
+### **Potential Impact of These Settings:**  
+
+These settings are generally well-chosen for the task. The use of **`bwa mem`** with multiple threads improves alignment speed, while the conversion to BAM format reduces file size and increases processing speed for downstream steps. The use of **`samtools sort`** ensures that the data is in the correct order for further analyses like variant calling or expression quantification. However, the lack of **`-M`** or **`-R`** flags for **`bwa mem`** means that PCR duplicates are not marked, which could be a concern if PCR amplification was part of the library preparation.
+
