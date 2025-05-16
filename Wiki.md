@@ -12,7 +12,7 @@ For this assignment, data from Illumina, Nanopore and PacBio sequencing were pro
 
 The following settings and parameters were used in the script:
  
-**Paired-end reads:** Both R1 (forward) and R2 (reverse) reads were included in the analysis.  
+**Paired-end reads:** Both R1 (forward) and R2 (reverse) were used.   
 **Output:** FastQC produced both HTML and ZIP reports.  
 **Adapter trimming:** No additional adapter trimming was done, as adapters had already been removed in an earlier step.  
 
@@ -44,3 +44,34 @@ The FastQC analysis report provided several scores and quality measures:
 Overall the Illumina data passed all quality checks, indicating that it is suitable for downstream analysis without further preprocessing.
 
 # 02 Genome Assembly  
+
+## Purpose 
+
+Genome assembly is the procedure in which an entire genome is constructed from the sequencing data. Ideally the end result are long contiguous data that represent the genome with few errors and gaps. In this section, both the assembly of the PacBio data and Illumina data (which was interpolated with Nanopore in a hybrid assembly) are discussed. The purpose of doing both assemblies is to try and find the best assembly to continue further using in the pipeline. 
+
+## Method 
+Two different genome assemblies were done and those were from the PacBio data, and then from the Illumina data. The Pacbio assembly was done with the Canu software and the latter was performed with the imported spades.py scripts. 
+
+### Pacbio assembly 
+The PacBio assembly was performed with a bash script and parallelised with slurm. 
+
+The specific parameters and settings were: 
+**Genome size:** Genome size was set to 3.0 m bps, which is approximately the bp size of E745. 
+**Pacbio-raw:** This flag tells Canu that the reads are raw sub reads which have high error rates but long read lengths. This makes the software use more aggressive error correction. 
+**Number of cores**: Number of cores to work on this job was set to 4. 
+**Error and output logs:** Error logs and output logs are produced. 
+ 
+### Illumina hybrid assembly with Nanopore 
+**Paired-end reads:** Both R1 (forward) and R2 (reverse) reads were used. 
+**Nanopore-flag:** The --Nanopore flag ensures that spades will take the Nanopore data into account. 
+**Careful:** The careful mode increases runtime but decreases the risk of mismatches. 
+**coverage:** The --cov-cutoff-auto option removes low coverage contigs which will reduce noise. 
+**K-mer-sizes:** -k 21,33,55,77,99,127 were set to ensure both short and long contigs can be captured by Spades. 
+
+## Results 
+In this section, the results from both assemblies are presented. 
+
+### Pacbio assembly 
+
+### Illumina and Nanopore hybrid assembly 
+
