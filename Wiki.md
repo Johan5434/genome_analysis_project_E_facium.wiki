@@ -41,4 +41,6 @@ The FastQC analysis report provided several scores and quality measures:
   - No significant overrepresented sequences or residual adapters were detected which confirms that the trimming was effective.  
 
 ## Conclusion
-Overall the Illumina data passed all quality checks, indicating that it is suitable for downstream analysis without further preprocessing. 
+Overall the Illumina data passed all quality checks, indicating that it is suitable for downstream analysis without further preprocessing.
+
+# 02 Genome Assembly  
