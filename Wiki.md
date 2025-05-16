@@ -117,7 +117,6 @@ The purpose of annotation is to identify genes, functional elements, and other g
 ## Method 
 The annotation was performed using **Prokka**, a popular tool for rapid bacterial genome annotation. The following parameters and settings were chosen, which may have influenced the results:  
 
-**Genus and Species:**  
 **--genus Enterococcus** and **--species faecium** were specified to guide Prokka in choosing the most relevant databases for gene prediction. This can improve the specificity of functional annotations, but may introduce bias if the assembly contains sequences from contaminants.  
 
 **Kingdom:**  
@@ -125,5 +124,24 @@ The **--kingdom Bacteria** flag was used to restrict the search space to known b
 
 **Use Genus-Specific Models:**  
 The **--usegenus** flag enables the use of genus-specific HMM models for more accurate gene calling. This can improve the sensitivity for known Enterococcus genes but may miss novel or divergent genes.  
+
+## Results 
+The Prokka annotation software produced several results that could be further used for more structural studies. In this case, the file **efaecium_pacbio.gff** was identified to be an important file to be outputted. Upon manual inspection, several interesting genes were found through the **productt** labelling, such as the gene providing vancyomin resistance. Also, 3118 coding genes were found which corresponds similarly to the articles 3027 found coding genes. This is important since this shows that thus far the results seem reasonable. 
+
+## Conclusion 
+The annotation seemed to have been successful and multiple files were produced which could be used for further structural and functional analysis. However, due to the aims of this project, any of these steps were not proceeded with as the focus was to map the RNA and do differential expression analysis. 
+
+# 05 Comparative Genomics
+
+## Purpose 
+The purpose of this step was to compare the assembled genome against a whole complete reference genome to see differences and similarities. 
+
+## Method 
+
+The genome comparison was performed using the **MUMmer** software. Flags used are the following: 
+** --maxmatch** which was used in nucmer to identify exact matches. This is important so that both small and large structural variations can be captured. 
+** nucmer** Which is the alignment method inside the software. 
+** delta-filter -1** flag was used to only get 1 to 1 alignments which will hopefully reduce noise and keep fragmented matches. 
+
 
 
