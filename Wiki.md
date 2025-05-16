@@ -143,5 +143,32 @@ The genome comparison was performed using the **MUMmer** software. Flags used ar
 ** nucmer** Which is the alignment method inside the software. 
 ** delta-filter -1** flag was used to only get 1 to 1 alignments which will hopefully reduce noise and keep fragmented matches. 
 
+##
+The results came in a wide range of formats but most importantly, the graphs of the mummer plots showing the alignments. Here, we could observe that almost half of the alignments were a perfect match with the reference genome. The other half were also an identical match, but reversed however. The exact cause of this is not known. 
+
+## Conclusion 
+
+We see that the alignments showed positive results in that the assembled genome was very similar to the reference genome. The only notable exceptions are a few mismatches (less than 1 in 100) and that the other half was reversed. A theory as to why that could have been is that the starting points of the assembly may have differed. 
+
+## 06 RNA trimming 
+
+## Purpose 
+In order to successfully map the RNA-data to the assembled genome it possibly has to be trimmed first. This is in order to remove low quality sequences, artefacts, contamination, adapters etc. It is also important to do quality check before and after trimming since the trimming step might reduce the amount of valuable information and in some cases reduce the quality of the data. 
+
+## Method 
+The RNA data from both BH and Serum was available in 3 different test series each, totalling to 6 series. In order to see if trimming this data with trimmomatic improves their quality, FastQC is used to quality check before- and after the trimming step. The specific parameters and settings of trimmomatic are shown below: 
+
+**Paired-end Mode:** The **PE** option was used to process paired-end reads, generating both paired and unpaired output files. 
+
+**Adapter Removal:** The **ILLUMINACLIP** option was set to **TruSeq3-PE-2.fa:2:30:10**, which uses the **TruSeq3** adapter file with the following settings:  
+**2** - Minimum number of adapter matches to trigger clipping.  
+**30** - Maximum mismatch rate allowed for a partial match.  
+**10** - Minimum length of the adapter match required for clipping.  
+**Quality Trimming:**  
+**LEADING:3** and **`TRAILING:3`** remove low-quality bases (below a Phred score of 3) from the start and end of each read.  
+**SLIDINGWINDOW:4:20** applies a 4-base sliding window, trimming when the average quality within the window drops below 20.  
+**Minimum Length:**  
+**`MINLEN:50`** removes reads shorter than 50 bases after trimming, reducing noise from short, low-quality fragments.  
 
 
+These settings have both advantages and disadvantages. The sliding window approach and base trimming ensure that low-quality tails are removed without discarding entire reads which hopefully improved the overall read quality. Adapter clipping further reduces downstream mapping errors and contamination. However, the **MINLEN:50** cutoff may remove some biologically relevant short transcripts, potentially impacting downstream RNA-seq analysis. The **LEADING:3** and **TRAILING:3** settings are also quite permissive and might not fully remove low-quality bases if the quality is highly variable.
