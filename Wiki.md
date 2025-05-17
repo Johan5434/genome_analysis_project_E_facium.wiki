@@ -158,23 +158,25 @@ In order to successfully map the RNA-data to the assembled genome it possibly ha
 ## Method 
 The RNA data from both BH and Serum was available in 3 different test series each, totalling to 6 series. In order to see if trimming this data with trimmomatic improves their quality, FastQC is used to quality check before- and after the trimming step. The specific parameters and settings of trimmomatic are shown below: 
 
-**Paired-end Mode:** The **PE** option was used to process paired-end reads, generating both paired and unpaired output files. 
+**Paired-end Mode:** The **PE** option was used to process paired-end reads which makes the software generate both paired and unpaired output files. 
 
 **Adapter Removal:** The **ILLUMINACLIP** option was set to **TruSeq3-PE-2.fa:2:30:10**, which uses the **TruSeq3** adapter file with the following settings:  
-**2** - Minimum number of adapter matches to trigger clipping.  
-**30** - Maximum mismatch rate allowed for a partial match.  
-**10** - Minimum length of the adapter match required for clipping.  
-**Quality Trimming:**  
-**LEADING:3** and **`TRAILING:3`** remove low-quality bases (below a Phred score of 3) from the start and end of each read.  
+**2** Minimum number of adapter matches to trigger trimming.  
+
+**30** Maximum mismatch rate allowed for a partial match.  
+
+**10** Minimum length of the adapter match required for clipping.  
+
+**LEADING:3** and **TRAILING:3** remove low-quality bases (below a Phred score of 3) from the start and end of each read.  
+
 **SLIDINGWINDOW:4:20** applies a 4-base sliding window, trimming when the average quality within the window drops below 20.  
-**Minimum Length:**  
-**`MINLEN:50`** removes reads shorter than 50 bases after trimming, reducing noise from short, low-quality fragments.  
+  
+**MINLEN:50** removes reads shorter than 50 bases after trimming, thus reducing noise from short low-quality fragments.  
 
-
-These settings have both advantages and disadvantages. The sliding window approach and base trimming ensure that low-quality tails are removed without discarding entire reads which hopefully improved the overall read quality. Adapter clipping further reduces downstream mapping errors and contamination. However, the **MINLEN:50** cutoff may remove some biologically relevant short transcripts, potentially impacting downstream RNA-seq analysis. The **LEADING:3** and **TRAILING:3** settings are also quite permissive and might not fully remove low-quality bases if the quality is highly variable.
+These settings both have advantages and disadvantages. The sliding window and base trimming setting makes it so that low-quality tails are removed while the entire read is not discarded. In an ideal case, the read quality will remain the same. The risk of this is the opposite, namely that the read quality is strictly decreased. The Adapter clipping setting further reduces downstream errors, such as contamination and noise. However, there is a risk that the **MINLEN:50** also cuts of some relevant shorter transcripts. Lastly, the **LEADING:3** and **TRAILING:3** are quite careful and they might sometimes not remove low quality bases if there is a high variance in quality. 
 
 ## Results 
-After using **trimmomatic**, **FastQC** was once again used to produce a report of the quality. No significant changes were reported in the quality scores, and equally many reports from the untrimmed data to the trimmed data showed slight improvements. However, when examining the file sizes after trimming, it was clear that most of the trimmed data only contained 50-85% of the original data. 
+After using **trimmomatic**, **FastQC** was once again used to produce a report of the quality. No significant changes were reported in the quality scores, and equally many reports from the untrimmed data to the trimmed data showed slight improvements. However, when examining the file sizes after trimming, it was shown that most of the trimmed data only contained 50-85% of the original data, which varied between files.  
 
 ## Conclusion
 Since no apparent advantages were gained after trimming the RNA-data, the untrimmed was kept for further downstream analysis. This decision was also influenced by the diminished file sizes of the trimmed sets which raised concerns that important information may have been lost in the trimming step.
@@ -187,26 +189,61 @@ The purpose of RNA mapping is to align RNA-seq reads to a reference genome which
 ## Method  
 The RNA mapping was performed using **BWA** and **Samtools**. The purpose of this step was to align the RNA-seq reads from each sample to the **Enterococcus faecium** reference genome and generate sorted and indexed BAM files for downstream analysis. Several specific settings and parameters were chosen for this run:  
 
-**Reference Genome:** The reference used for alignment was **e_faecium.contigs.fasta**, which was generated from the PacBio assembly. This ensures that the reads are mapped to the correct genomic context.  
-
-**Paired-End Mapping:** The **`bwa mem`** algorithm was used with the **-t 4** flag, specifying 4 threads per alignment, which helps speed up the process. The algorithm is optimized for long reads and paired-end data, making it suitable for the trimmed Illumina RNA-seq reads.  
+**Reference Genome:** The reference used for alignment was **e_faecium.contigs.fasta**, which was generated from the PacBio assembly.  
 
 **File Management:**  
 - SAM files were converted to BAM format with **samtools view -Sb** for more efficient storage and faster processing.  
 - Temporary SAM and unsorted BAM files were deleted to reduce storage space.  
-- The BAM files were then sorted with **samtools sort**, which arranges the alignments by genomic coordinate, making downstream analyses like variant calling faster and more memory-efficient.  
+- The BAM files were then sorted with **samtools sort**, which arranges the alignments by genomic coordinate, making downstream analyses faster and more memory-efficient.  
 
-**Indexing:** The final sorted BAM files were indexed with **samtools index**, allowing for rapid random access during downstream analyses.  
+**Indexing:** The final sorted BAM files were indexed with **samtools index**. 
 
 **Sample Organization:** Separate output directories were created for **Serum** and **BH** samples, keeping the data organized and making it easier to compare different experimental conditions later.  
 
-**Sample Batching:** A loop structure was used to process each sample separately, reducing redundancy in the script and making it easier to expand to additional samples if needed.  
+**Filename extraction:** The **basename** command with **cut -d_ -f3** was used to extract the sample names from the raw FASTQ which ensured more automation and ease of storage. 
 
-**Filename Parsing:** The **basename** command with **cut -d_ -f3** was used to extract the sample names from the raw FASTQ filenames, ensuring that the output files have consistent and informative names.  
 
----
+# 08 Read counting 
 
-### **Potential Impact of These Settings:**  
+## Purpose 
 
-These settings are generally well-chosen for the task. The use of **bwa mem** with multiple threads improves alignment speed, while the conversion to BAM format reduces file size and increases processing speed for downstream steps. The use of **samtools sort** ensures that the data is in the correct order for further analyses like variant calling or expression quantification. However, the lack of **-M** or **-R** flags for **bwa mem** means that PCR duplicates are not marked, which could be a concern if PCR amplification was part of the library preparation.
+The purpose of read counting is to quantify the number of RNA-seq reads mapped to each gene or transcript. This is to provide a quantitive measurement of gene expression levels for differential expression analysis. 
 
+## Method 
+
+### Preproccessing the GGF-file 
+Before the read counting script was to be run, the resulting GFF file from the previous step needed to be edited so that it conformed to GFT standards. This is important, since the **HTSeq** software expects one of the inputs to be of GFT-standard. The **grep** command was used to identify characters which did not make the GFF compatible. In the end, the cleaned GFF-file was able to be passed in the software as a GFT-file. 
+
+### Main pipeline 
+The read counting was performed using the **HTSeq** library. This is a software designed for counting RNA-seq reads that overlap with the annotated genomic features. The following settings and parameters were used in the script: 
+
+**Sorted Bam files:** The **--format bam** option was used to specify that the input files are the sorted BAM files from the previous step. 
+
+**Sorting Order:** The **--order pos** option indicates that the BAM files are position-sorted, which improves processing speed and memory efficiency.  
+
+**Strandedness:** The **--stranded no** option was used, meaning the reads are assumed to be unstranded. 
+
+**Feature Type:** The **--type CDS** option limits the counting to **CDS** (coding sequences), excluding non-coding elements like rRNA or tRNA. This was chosen due to the interest being in the coding regions. 
+
+**Feature ID Attribute:** The **--idattr ID** option specifies that the **ID** attribute from the GFF file should be used to identify features. 
+
+## Results 
+The resulting analysis took more than 4 hours after the job had left the queue to begin working. In the end, 6 .txt files with the read counts were generated, with 3 being from the serum and the other from the BH. 
+
+## Conclusion 
+The files were generated successfully after a long processing time with 8 cores. This prompts the question as to whether anything in the algorithms in the software could be further investigated in the future. 
+
+
+# 09 Differential expression analysis 
+
+## Purpose 
+The purpose is to map the RNA to the genomic data in order to investigate the level of gene expression. In the article by Zhang et al., this was done to identify what genes are transcribed in rich serum and in the nutrient deficient bloodstream for the E-faecium bacteria. 
+
+## Method 
+The resulting 6 read text files were downloaded to the local computer where the scripting language, R, is installed. By using R scripts, different levels of gene expression could be visualised in graphs and tables. 
+
+## Results 
+It is clear that there is a difference between the expression levels for E-faecium in serum and in the bloodstream. 
+
+## Conclusion 
+More studies in this areas are needed as it is evident that there are more aspects to take into consideration. More analysis can be done for differential expression analysis, and more could be investigated in the structural annotation step back in **04 annotation**. 
