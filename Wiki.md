@@ -246,4 +246,7 @@ The resulting 6 read text files were downloaded to the local computer where the 
 It is clear that there is a difference between the expression levels for E-faecium in serum and in the bloodstream. 
 
 ## Conclusion 
-More studies in this areas are needed as it is evident that there are more aspects to take into consideration. More analysis can be done for differential expression analysis, and more could be investigated in the structural annotation step back in **04 annotation**. 
+More studies in this areas are needed as it is evident that there are more aspects to take into consideration. More analysis can be done for differential expression analysis, and more could be investigated in the structural annotation step back in **04 annotation**.
+
+# Extra questions for grade 4 
+### 1 
