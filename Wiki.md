@@ -249,4 +249,87 @@ It is clear that there is a difference between the expression levels for E-faeci
 More studies in this areas are needed as it is evident that there are more aspects to take into consideration. More analysis can be done for differential expression analysis, and more could be investigated in the structural annotation step back in **04 annotation**.
 
 # Extra questions for grade 4 
-### 1 
+###1) 
+The FASTQ file starts with a header line that begins with the sign @ that contains the read ID, which is often denoted as /1 or /2 to denote the forward or reverse read of a pair. After this, we find the line of nucleotide sequences (A, T, G, C) and lastly a line of quality scores, where each base is represented by a single ASCII character corresponding to its Pshred score. 
+
+###2) Read pre-processing is when we do either of the following: trim the low quality bases, adapter removal, filtering out reads that are too short or are high in uncertainty (often denoted N) and if we work with k-mers, we can also do error correction. 
+
+###3) 
+
+Some usual quality measurements are the following: Q per base, distribution of mean Q per read, GC content (optimally 35-50%) where we look at the true distribution and the expected, the sequence length distribution, adapter content and duplication levels. 
+
+###4) 
+To assemble genomic outputs means to "stitch" the reads back together in order to form a coherent representation of how the true genome looks like. The output is a fasta files which contains contigs and sometimes scaffolds. 
+
+###5) 
+We can immediately get reports of N50/L50 curves, total assembly size in bp, how many contigs we have, GC content visualised and coverage distribution per reads. 
+
+###6) 
+We can get graph statistics and error rates before and after. 
+
+###7) 
+If we use an assembler that uses OLC algorithm (such as Canu) on long read data, we expect to get few contigs for bacteria. This amount should be anywhere from 6 to 20, but that depends on how many plasmids the single chromosome bacteria has.
+
+If we however use a software that uses the De Bruijn algorithm for short reads (from for example Illumina), we expect to get many contigs. 
+
+To finally answer how many contigs we expect, then I would say that in an ideal case we would get as many contigs as we have chromosomes and plasmids. However, this is not always the case and we may end up with more fragments. Therefore, we expect a bit more contigs in reality than what should be ideal. 
+
+###8) 
+A unitig is an unclear path in an assembly graph that has no branching. A contig is a sequence that is produced by merging unitigs when solving branch path issues. A scaffold is multiple contigs that are aligned and have gap placeholders. 
+
+
+###9) 
+No absolutely not. Different algorithms will have different outputs and computational time. Also, the choice of parameters also have an effect on the output. 
+
+###10) 
+98% of reference bases are covered by 1 or more read(s), and on average each covered base is sequenced 40 times.
+
+###11) 
+Yes we could see N (which means ambiguous or unclear base) but also IUPAC codes which is R = G or C and Y = A or T. 
+
+###12) 
+N50: length L such that 50% of assembly is in contigs ≥ L
+Total assembly size vs. expected genome size (completeness inference)
+Duplication rate: percentage of duplicated BUSCOs 
+
+###13) 
+We might have missing regions in the assembled genome due to for example errors when sequencing, errors when assembling or biological reasons such that some form of DNA-editing is happening. We might also get extra contigs (from contamination during sequencing) and our assembly could be affected by coverage bias. Therefore, the assembled genome might differ greatly from the reference genome. 
+
+##14) I had more contigs which is unfortunate and I had more coding regions (seen after functional annotation). I did however get roughly the same size of the chromosome. 
+
+###15) 
+The coverage is average read depth per contig and TNF is a frequency vector of all k-mer sequences in a contig. 
+
+###16) 
+I have not done a metagenome assembly but know from the course that they will often not add up. Sometimes, small contigs may be left unbinned. This can happen because small contigs may have low quality scores and be unclear, while binning only captures high confidence genome-fragments. 
+
+###17) 
+
+CheckM estimates genome completeness by searching for a set of conserved single-copy marker genes that are expected to occur at least once in a genome. The fraction of these markers that are found gives the completeness percentage. It then assesses contamination by detecting marker genes that present in multiple copies which can indicate contamination since we can then see if multiple organisms have been binned together. 
+
+###18) 
+Structural annotation finds genomic elements that are genes, exons, introns and regulatory regions by location their positions on the DNA sequence. Functional annotation however assigns genomic sequences to biological roles such as enzymes and metabolic pathways to some predicted feature. 
+
+###19) 
+Annotation software usually protein coding regions, tRNA, rRNA, noncoding RNA and repeats. The RNA is usually more easy to predict since they tend to be very conserved. Protein coding regions can be more dynamic however and of lower confidence when sequenced. In order to be more trusting of the results, multiple performance measures need to be assessed to give a more confident answer. 
+
+###20) 
+Eukaryotic functional annotation is hard because genes often contain multiple exons and introns, undergo alternative splicing and have huge regulatory regions. This makes it harder to define complete open reading frames. Additionally, eukaryotic proteins frequently undergo post-translational modifications which the prokaryotes not do. 
+
+###21) 
+By using BLAST or benchmarking against a reference proteome helps validate annotation accuracy and discover missing or misannotated genes. Metrics like annotation coverage (percentage of genes with at least one functional assignment) and annotation depth (average number of terms per gene) also provide insight into completeness and specificity.
+
+###22) 
+BLAST+ includes blastn for nucleotide vs. nucleotide comparisons, blastp for protein vs. protein, blastx for translated nucleotide vs. protein, tblastn for protein vs. translated nucleotide, and tblastx for translated nucleotide vs. translated nucleotide.
+
+###23) 
+The output format we choose impacts how easily results can be parsed, filtered and integrated into downstream pipelines. Plain text, XML or JSONa are some of the alternatives.  Tabular format is compact and script‐friendly while XML or JSON preserves hierarchical information useful for complex result analyses or visualization.
+
+###25) 
+SAM files are the readable in plain text and in a tab-separated format for storing read alignments. It contains fields such as read name, mapping position, CIGAR string, mapping quality and optional tags for alignment metadata. BAM files are the binary, compressed equivalent of SAM. They take up less storage, support fast random access via indexing and reduce thread overhead in large‐scale analyses. In practice, working with BAM files is preferred because they streamline storage and computational performance without losing any alignment information
+
+###26) 
+_____________________ måste kolla ___________________ 
+
+### 27) 
+_____________________________________________________
