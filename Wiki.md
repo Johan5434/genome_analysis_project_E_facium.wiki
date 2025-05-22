@@ -347,5 +347,3 @@ Coverage varies widely, indicating uneven sequencing depth—some regions are hi
 ### 30) 
 <img width="713" alt="Skärmavbild 2025-05-22 kl  22 44 58" src="https://github.com/user-attachments/assets/19a513ed-ce8a-434a-aee7-8a448d6e7541" />
 
-<img width="715" alt="Skärmavbild 2025-05-22 kl  22 45 24" src="https://github.com/user-attachments/assets/cf83cf9f-202a-459d-aaa6-a3d8c7f34c70" />
-
