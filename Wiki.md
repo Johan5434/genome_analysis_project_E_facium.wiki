@@ -248,13 +248,17 @@ The files were generated successfully after a long processing time with 8 cores.
 # 09 Differential expression analysis 
 
 ## Purpose 
-The purpose is to map the RNA to the genomic data in order to investigate the level of gene expression. In the article by Zhang et al., this was done to identify what genes are transcribed in rich serum and in the nutrient deficient bloodstream for the E-faecium bacteria. 
+The purpose is to quantify gene expression and compare the expression levels between BH and Serum conditions in Enterococcus faecium. This step follows read counting and allows us to identify which genes are up or downregulated between the two environments.
 
 ## Method 
-The resulting 6 read text files were downloaded to the local computer where the scripting language, R, is installed. By using R scripts, different levels of gene expression could be visualised in graphs and tables. 
+The analysis was done locally in R using DESeq2. Six count files (three BH and three Serum) were merged into a matrix, and the groups were labeled. Genes with very low counts were filtered out.
+
+DESeq2 handled normalization automatically. A variance-stabilizing transformation (VST) was applied to make the data easier to visualize. Gene names and product descriptions were extracted from the GFF file. Then, the average expression per group was calculated, and the top 10 upregulated genes in each group were selected by sorting the expression difference (Serum - BH). These genes were visualized in heatmaps using both gene names and product names.
 
 ## Results 
-It is clear that there is a difference between the expression levels for E-faecium in serum and in the bloodstream as the heat map plot showed a difference in expression for purC, purH, purQ and purL. 
+The DESeq2 results showed strong expression differences between BH and Serum. Purine biosynthesis genes (purH, purL, purQ, purC) were clearly upregulated in Serum, matching the findings in Zhang et al. (2017).
+
+PCA plots showed that the samples clustered by condition. Heatmaps of the top 10 genes also showed clear group differences. The volcano plot confirmed that many genes had both high fold change and strong significance.
 
 ## Conclusion 
 The differential expression analysis shows that genes involved in de novo purine biosynthesis (including purH, purL, purQ, and purC) are strongly upregulated in Serum compared to BH. this is similar to the findings in Zhang et al. (2017). This supports the hypothesis that Enterococcus faecium must synthesize purines when exogenous sources are limited in the bloodstream environment.
@@ -348,4 +352,14 @@ Coverage varies widely, indicating uneven sequencing depth—some regions are hi
 <img width="713" alt="Skärmavbild 2025-05-22 kl  22 44 58" src="https://github.com/user-attachments/assets/19a513ed-ce8a-434a-aee7-8a448d6e7541" />
 
 The histogram shows that most genes have low expression levels, while a few genes are highly expressed. This is typical for RNA-seq data and indicates that the sequencing captured both broadly and specifically expressed genes. The majority of genes are covered with at least some reads which indicates that most of them are expressed to some extent. 
+
+### 31) It is hard to determine the extent of the differences between my expression analysis and the articles because the key fundamental difference in the approach I used and that I used DEseq2 for that analysis and they used another software. I did however get a difference in expression for purine genes such as purQ, purH, purL and purC, which is in line with their findings, namely that these types of genes would be activated in Serum. However, I could also make my plots better in order to be able to extract more valuable information but the general trend is the same. 
+
+### 32) BH and Serum cluster completely apart in the PCA, so replicates are solid and the expression clearly differs between conditions. The heatmap shows that Serum-upregulated genes are low in BH across the board. The volcano plot confirms it too – lots of genes with high log2FC and strong significance.
+
+### 33) 
+I sorted the results based on expression difference between groups (Serum – BH), not p-value. This way I could find the genes that were most strongly upregulated in either condition, which is more biologically relevant for visualisation and follow-up.
+
+### 34) 
+Yes, normalization is needed to account for differences in sequencing depth and RNA composition across samples. DESeq handles this automatically by calculating size factors, which normalize counts based on the median ratio method. So I didn’t have to do it manually.
 
