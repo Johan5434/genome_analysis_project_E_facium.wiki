@@ -1,6 +1,6 @@
 Hi and welcome to the wiki. 
 
-Here the purpose, methods, results and analysis for each pipeline step will be motivated. 
+Here the purpose, methods, results and discussion for each pipeline step will be motivated. 
 
 # 01 Preprocessing
 
@@ -112,7 +112,7 @@ Reports from both evaluations were produced and analysed in order to determine w
 In total, 90 contigs were reported, suggesting a highly fragmented assembly. GC-score was reportedly 37 % and the largest contig did not match the largest contig (likely the chromosome) in the article by Zhang et al. As with the previous assembly, the different statistical scores were also noted. 
 
 ## Conclusion and discussion
-The Pacbio assembly was chosen to be the assembly to continue with due to multiple reasons. Firstly, it had a GC-score nearer the ideal score (between 40-55%). Secondly, it had 9 contigs, whereas the hybrid assembly had 90 contigs. Handling 90 contigs will likely be problematic in further downstream analysis as the reads might have gaps or be collapsed, meaning that there is a loss of information. Thirdly, the hybrid assembly's largest contig was not even half the size of the largest contig found in the article and in the PacBio assembly. This might also cause further issues as the boundary between plasmids and the chromosome might be harder to detect. Lastly, on all statistical scores, the PacBio assembly performed better. 
+The Pacbio assembly was chosen to be the assembly to continue with due to multiple reasons. Firstly, it had a GC-score nearer the ideal score (around 38-39% for E-faecium). Secondly, it had 9 contigs, whereas the hybrid assembly had 90 contigs. Handling 90 contigs will likely be problematic in further downstream analysis as the reads might have gaps or be collapsed, meaning that there is a loss of information. Thirdly, the hybrid assembly's largest contig was not even half the size of the largest contig found in the article and in the PacBio assembly. This might also cause further issues as the boundary between plasmids and the chromosome might be harder to detect. Lastly, on all statistical scores, the PacBio assembly performed better. 
 
 For all of the above mentioned reasons, the PacBio assembly was determined to be the genome to proceed forward with. 
 
@@ -146,8 +146,11 @@ The purpose of this step was to compare the assembled genome against a whole com
 ## Method 
 
 The genome comparison was performed using the **MUMmer** software. Flags used are the following: 
+
 ** --maxmatch** which was used in nucmer to identify exact matches. This is important so that both small and large structural variations can be captured. 
+
 ** nucmer** Which is the alignment method inside the software. 
+
 ** delta-filter -1** flag was used to only get 1 to 1 alignments which will hopefully reduce noise and keep fragmented matches. 
 
 ##
@@ -168,6 +171,7 @@ The RNA data from both BH and Serum was available in 3 different test series eac
 **Paired-end Mode:** The **PE** option was used to process paired-end reads which makes the software generate both paired and unpaired output files. 
 
 **Adapter Removal:** The **ILLUMINACLIP** option was set to **TruSeq3-PE-2.fa:2:30:10**, which uses the **TruSeq3** adapter file with the following settings:  
+
 **2** Minimum number of adapter matches to trigger trimming.  
 
 **30** Maximum mismatch rate allowed for a partial match.  
@@ -209,7 +213,6 @@ The RNA mapping was performed using **BWA** and **Samtools**. The purpose of thi
 
 **Filename extraction:** The **basename** command with **cut -d_ -f3** was used to extract the sample names from the raw FASTQ which ensured more automation and ease of storage. 
 
-
 # 08 Read counting 
 
 ## Purpose 
@@ -239,7 +242,6 @@ The resulting analysis took more than 4 hours after the job had left the queue t
 
 ## Conclusion 
 The files were generated successfully after a long processing time with 8 cores. This prompts the question as to whether anything in the algorithms in the software could be further investigated in the future. 
-
 
 # 09 Differential expression analysis 
 
