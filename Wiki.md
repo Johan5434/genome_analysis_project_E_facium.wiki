@@ -1,6 +1,8 @@
-Hi and welcome to the wiki. 
+# Introduction 
+This project is inspired by the paper Zhang et al., 2017 which investigated how Enterococcus faecium adapts to growth in nutrient deficient environments such as human serum. Their study combined genome assembly, RNA-seq and Tn-seq to identify genes involved in virulence, carbohydrate metabolism, and nucleotide biosynthesis. They concluded that purine/pyrimidine synthesis pathways and certain transporters are essential for growth in serum and thereby causing systemic infection.
 
-Here the purpose, methods, results and discussion for each pipeline step will be motivated. 
+# Goal 
+The aim of this project is to reproduce and validate key findings from Zhang et al. (2017) by reimplementing a similar analysis pipeline. This pipeline goes from raw sequencing data preprocessing, through assembly and annotation, to RNA mapping and expression analysis. By doing so, the evidence can be strengthened for that metabolic genes such as purD and pyrK_2 are essential for survival in the bloodstream.
 
 # 01 Preprocessing
 
