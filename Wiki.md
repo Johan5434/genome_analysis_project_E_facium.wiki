@@ -254,10 +254,10 @@ The purpose is to map the RNA to the genomic data in order to investigate the le
 The resulting 6 read text files were downloaded to the local computer where the scripting language, R, is installed. By using R scripts, different levels of gene expression could be visualised in graphs and tables. 
 
 ## Results 
-It is clear that there is a difference between the expression levels for E-faecium in serum and in the bloodstream. 
+It is clear that there is a difference between the expression levels for E-faecium in serum and in the bloodstream as the heat map plot showed a difference in expression for purC, purH, purQ and purL. 
 
 ## Conclusion 
-More studies in this areas are needed as it is evident that there are more aspects to take into consideration. More analysis can be done for differential expression analysis, and more could be investigated in the structural annotation step back in **04 annotation**.
+The differential expression analysis shows that genes involved in de novo purine biosynthesis (including purH, purL, purQ, and purC) are strongly upregulated in Serum compared to BH. this is similar to the findings in Zhang et al. (2017). This supports the hypothesis that Enterococcus faecium must synthesize purines when exogenous sources are limited in the bloodstream environment.
 
 # Extra questions for grade 4 
 ###1) 
