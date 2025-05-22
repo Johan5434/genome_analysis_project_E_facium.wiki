@@ -347,3 +347,5 @@ Coverage varies widely, indicating uneven sequencing depth—some regions are hi
 ### 30) 
 <img width="713" alt="Skärmavbild 2025-05-22 kl  22 44 58" src="https://github.com/user-attachments/assets/19a513ed-ce8a-434a-aee7-8a448d6e7541" />
 
+The histogram shows that most genes have low expression levels, while a few genes are highly expressed. This is typical for RNA-seq data and indicates that the sequencing captured both broadly and specifically expressed genes. The majority of genes are covered with at least some reads, suggesting that most are expressed to some extent.
+
