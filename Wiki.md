@@ -304,19 +304,9 @@ Total assembly size vs. expected genome size (completeness inference)
 Duplication rate: percentage of duplicated BUSCOs 
 
 ###13) 
-We might have missing regions in the assembled genome due to for example errors when sequencing, errors when assembling or biological reasons such that some form of DNA-editing is happening. We might also get extra contigs (from contamination during sequencing) and our assembly could be affected by coverage bias. Therefore, the assembled genome might differ greatly from the reference genome. 
+Did not use any reference assembly. 
 
-##14) I had more contigs which is unfortunate and I had more coding regions (seen after functional annotation). I did however get roughly the same size of the chromosome. 
-
-###15) 
-The coverage is average read depth per contig and TNF is a frequency vector of all k-mer sequences in a contig. 
-
-###16) 
-I have not done a metagenome assembly but know from the course that they will often not add up. Sometimes, small contigs may be left unbinned. This can happen because small contigs may have low quality scores and be unclear, while binning only captures high confidence genome-fragments. 
-
-###17) 
-
-CheckM estimates genome completeness by searching for a set of conserved single-copy marker genes that are expected to occur at least once in a genome. The fraction of these markers that are found gives the completeness percentage. It then assesses contamination by detecting marker genes that present in multiple copies which can indicate contamination since we can then see if multiple organisms have been binned together. 
+##14) I had more contigs (compared to Zhang et Al) which is unfortunate and I had more coding regions (seen after functional annotation). I did however get roughly the same size of the chromosome. I did not compare with any reference assembly. 
 
 ###18) 
 Structural annotation finds genomic elements that are genes, exons, introns and regulatory regions by location their positions on the DNA sequence. Functional annotation however assigns genomic sequences to biological roles such as enzymes and metabolic pathways to some predicted feature. 
@@ -340,7 +330,22 @@ The output format we choose impacts how easily results can be parsed, filtered a
 SAM files are the readable in plain text and in a tab-separated format for storing read alignments. It contains fields such as read name, mapping position, CIGAR string, mapping quality and optional tags for alignment metadata. BAM files are the binary, compressed equivalent of SAM. They take up less storage, support fast random access via indexing and reduce thread overhead in large‐scale analyses. In practice, working with BAM files is preferred because they streamline storage and computational performance without losing any alignment information
 
 ###26) 
-_____________________ måste kolla ___________________ 
+BH: ERR1797972: 98.59%
+BH: ERR1797973: 98.65%
+BH: ERR1797974: 98.64%
+Serum: ERR1797969: 98.25%
+Serum: ERR1797970: 98.35%
+Serum: ERR1797971: 98.30%
 
 ### 27) 
-_____________________________________________________
+Coverage varies widely, indicating uneven sequencing depth—some regions are highly covered while others are poorly covered or nearly unmapped. This could be because of biases in library prep, repetitive regions, or biological variation.
+
+### 28) No they are similar and only differ slightly in coverage and in percentage of reads mapped to them. 
+
+### 29) We don’t have enough replicates or samples, so the statistics won’t be strong or reliable. But from just looking at the read counts, we can still see which genes are present, which ones are more expressed, and if something stands out a lot between the conditions.
+
+### 30) 
+<img width="713" alt="Skärmavbild 2025-05-22 kl  22 44 58" src="https://github.com/user-attachments/assets/19a513ed-ce8a-434a-aee7-8a448d6e7541" />
+
+<img width="715" alt="Skärmavbild 2025-05-22 kl  22 45 24" src="https://github.com/user-attachments/assets/cf83cf9f-202a-459d-aaa6-a3d8c7f34c70" />
+
