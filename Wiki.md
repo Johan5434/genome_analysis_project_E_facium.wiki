@@ -259,6 +259,14 @@ DESeq2 handled normalization automatically. A variance-stabilizing transformatio
 The DESeq2 results showed strong expression differences between BH and Serum. Purine biosynthesis genes (purH, purL, purQ, purC) were clearly upregulated in Serum, matching the findings in Zhang et al. (2017).
 
 PCA plots showed that the samples clustered by condition. Heatmaps of the top 10 genes also showed clear group differences. The volcano plot confirmed that many genes had both high fold change and strong significance.
+![Top 10 genes upregulated in Serum](https://github.com/user-attachments/files/20439712/Top10_Upregulated_in_Serum_vs_BH_geneONLY.pdf)
+
+**Figure 1.** Heatmap showing the top 10 genes upregulated in *Serum*. Most of the genes are involved in purine biosynthesis and nutrient transport.
+
+![Top 10 genes upregulated in BH](https://github.com/user-attachments/files/20439713/Top10_Upregulated_in_BH_vs_Serum_geneONLY.pdf)
+
+**Figure 2.** Heatmap showing the top 10 genes upregulated in *BH* (brain heart infusion). The majority are linked to fatty acid metabolism and energy production.
+
 
 ## Conclusion 
 The differential expression analysis shows that genes involved in de novo purine biosynthesis (including purH, purL, purQ, and purC) are strongly upregulated in Serum compared to BH. this is similar to the findings in Zhang et al. (2017). This supports the hypothesis that Enterococcus faecium must synthesize purines when exogenous sources are limited in the bloodstream environment.
