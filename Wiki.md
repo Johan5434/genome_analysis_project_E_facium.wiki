@@ -265,7 +265,20 @@ PCA plots showed that the samples clustered by condition. Heatmaps of the top 10
 
 ![Top 10 genes upregulated in BH](https://github.com/user-attachments/files/20439713/Top10_Upregulated_in_BH_vs_Serum_geneONLY.pdf)
 
-**Figure 2.** Heatmap showing the top 10 genes upregulated in *BH* (brain heart infusion). The majority are linked to fatty acid metabolism and energy production.
+**Figure 2.** Heatmap showing the top 10 genes upregulated in *BH*. The majority are linked to fatty acid metabolism and energy production.
+
+| **Serum – Gene ID**   | **Gene name** | **Product**                                                                | **BH – Gene ID**     | **Gene name** | **Product**                                                      |
+|-----------------------|---------------|-----------------------------------------------------------------------------|-----------------------|---------------|-------------------------------------------------------------------|
+| EFEADKAH_02307        |               | Oligopeptide ABC superfamily ATP-binding cassette transporter, binding prot. | EFEADKAH_00193        |               | Hexose kinase, 1-phosphofructokinase family protein              |
+| EFEADKAH_00582        | purH          | Bifunctional purine biosynthesis protein PurH                              | EFEADKAH_00194        |               | PTS system fructose-specific transporter subunit IIABC          |
+| EFEADKAH_00585        |               | Amidophosphoribosyltransferase                                              | EFEADKAH_00831        | accA          | Acetyl-CoA carboxylase, carboxyl transferase subunit alpha      |
+| purC                  | purC          | Phosphoribosylaminoimidazole-succinocarboxamide synthase                    | EFEADKAH_00832        | accD          | Acetyl-CoA carboxylase, carboxyl transferase subunit beta       |
+| purQ                  | purQ          | Phosphoribosylformylglycinamidine synthase I                                | EFEADKAH_00833        |               | Acetyl-CoA carboxylase, biotin carboxylase subunit              |
+| purL                  | purL          | Phosphoribosylformylglycinamidine synthase II                               | EFEADKAH_00835        |               | Acetyl-CoA carboxylase, biotin carboxyl carrier protein         |
+| EFEADKAH_00586        | purL          | Phosphoribosylformylglycinamidine synthase II                               | EFEADKAH_00836        |               | Beta-ketoacyl-acyl-carrier-protein synthase II                  |
+| purH                  | purH          | Bifunctional purine biosynthesis protein PurH                              | EFEADKAH_00837        |               | 3-oxoacyl-ACP reductase                                          |
+| EFEADKAH_00581        |               | Phosphoribosylamine--glycine ligase                                         | EFEADKAH_00838        |               | Malonyl CoA–acyl carrier protein transacylase                   |
+| EFEADKAH_00584        |               | Phosphoribosylformylglycinamidine cyclo-ligase                              | EFEADKAH_00839        |               | Acyl carrier protein                                             |
 
 
 ## Conclusion 
