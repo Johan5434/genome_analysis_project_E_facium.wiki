@@ -267,20 +267,9 @@ PCA plots showed that the samples clustered by condition. Heatmaps of the top 10
 
 **Figure 2.** Heatmap showing the top 10 genes upregulated in *BH*. The majority are linked to fatty acid metabolism and energy production.
 
-| **Serum – Gene ID**   | **Product (Serum)**                                                         | **BH – Gene ID**     | **Product (BH)**                                           |
-|-----------------------|------------------------------------------------------------------------------|-----------------------|-------------------------------------------------------------|
-| EFEADKAH_02307        | Oligopeptide ABC transporter, binding protein                               | EFEADKAH_00193        | Hexose kinase, 1-phosphofructokinase family protein        |
-| EFEADKAH_00582        | Bifunctional purine biosynthesis protein PurH                               | EFEADKAH_00194        | PTS system fructose-specific transporter subunit IIABC     |
-| EFEADKAH_00585        | Amidophosphoribosyltransferase                                               | EFEADKAH_00831        | Acetyl-CoA carboxylase, transferase subunit alpha          |
-| purC                  | Phosphoribosylaminoimidazole-succinocarboxamide synthase                    | EFEADKAH_00832        | Acetyl-CoA carboxylase, transferase subunit beta           |
-| purQ                  | Phosphoribosylformylglycinamidine synthase I                                | EFEADKAH_00833        | Acetyl-CoA carboxylase, biotin carboxylase subunit         |
-| purL / EFEADKAH_00586 | Phosphoribosylformylglycinamidine synthase II                               | EFEADKAH_00835        | Acetyl-CoA carboxylase, biotin carboxyl carrier protein    |
-| purH                  | Bifunctional purine biosynthesis protein PurH                               | EFEADKAH_00836        | Beta-ketoacyl-ACP synthase II                              |
-| EFEADKAH_00581        | Phosphoribosylamine--glycine ligase                                         | EFEADKAH_00837        | 3-oxoacyl-ACP reductase                                    |
-| EFEADKAH_00584        | Phosphoribosylformylglycinamidine cyclo-ligase                              | EFEADKAH_00838        | Malonyl CoA–acyl carrier protein transacylase              |
-|                       |                                                                              | EFEADKAH_00839        | Acyl carrier protein                                       |
+The genes upregulated in Serum include purH (EFEADKAH_00582), purL (EFEADKAH_00586), purQ (EFEADKAH_00587), and purC (EFEADKAH_00589), all involved in purine biosynthesis. Additional related genes—EFEADKAH_00585, EFEADKAH_00581, and EFEADKAH_00584—also contribute to this pathway. EFEADKAH_02307 encodes a transporter potentially linked to nutrient uptake.
 
-**Table 1.** Comparative overview of the top 10 genes upregulated in *Serum* versus *BH*. The listed gene IDs and functional products reflect major differences in metabolic responses: purine biosynthesis dominates in Serum, while fatty acid biosynthesis and carbohydrate transport are prominent in BH.
+In BH, the upregulated genes include EFEADKAH_00193 and EFEADKAH_00194, associated with sugar metabolism, and EFEADKAH_00831 to EFEADKAH_00839, which are all part of fatty acid metabolism. These genes show low expression in the Serum condition.
 
 
 ## Conclusion 
